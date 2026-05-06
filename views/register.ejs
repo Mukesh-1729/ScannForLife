@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+      .error {
+        color: red;
+        font-size: 13px;
+        margin-top: 3px;
+      }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+<div class="auth-container">
+    <h2>User Registration</h2>
+
+    <form class="auth-form" action="/auth/register" method="POST" onsubmit="return validateRegister()">
+
+        <label>Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name">
+        <div class="error" id="nameError"></div>
+
+        <label>Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email">
+        <div class="error" id="emailError"></div>
+
+      <label>Password</label>
+<div class="password-wrapper">
+  <input type="password" id="password" name="password" placeholder="Enter password">
+  <span onclick="togglePassword('password', this)">
+    <i class="fa-solid fa-eye-slash"></i>
+  </span>
+</div>
+<div class="error" id="passwordError"></div>
+
+<label>Confirm Password</label>
+<div class="password-wrapper">
+  <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password">
+  <span onclick="togglePassword('confirmPassword', this)">
+    <i class="fa-solid fa-eye-slash"></i>
+  </span>
+</div>
+<div class="error" id="confirmPasswordError"></div>
+
+        <label>Gender</label>
+        <select id="gender" name="gender">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+        <div class="error" id="genderError"></div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p style="margin-top:15px;">
+        Already have an account? <a href="/auth/login">Login</a>
+    </p>
+</div>
+
+<script>
+function validateRegister() {
+    let isValid = true;
+
+    const name = document.getElementById("name").value.trim();
+    const namePattern = /^[A-Za-z]+$/;
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const gender = document.getElementById("gender").value;
+
+    document.getElementById("nameError").innerText = "";
+    document.getElementById("emailError").innerText = "";
+    document.getElementById("passwordError").innerText = "";
+    document.getElementById("confirmPasswordError").innerText = "";
+    document.getElementById("genderError").innerText = "";
+
+    if (name === "") {
+        document.getElementById("nameError").innerText = "Name is required";
+        isValid = false;
+    } else if (!namePattern.test(name)) {
+        document.getElementById("nameError").innerText = "Name should contain only letters";
+        isValid = false;
+    }
+
+    if (email === "") {
+        document.getElementById("emailError").innerText = "Email is required";
+        isValid = false;
+    }
+
+    if (password.length < 8) {
+        document.getElementById("passwordError").innerText = "Password must be at least 8 characters";
+        isValid = false;
+    }
+
+    if (password !== confirmPassword) {
+        document.getElementById("confirmPasswordError").innerText = "Passwords do not match";
+        isValid = false;
+    }
+
+    if (gender === "") {
+        document.getElementById("genderError").innerText = "Please select gender";
+        isValid = false;
+    }
+
+    return isValid;
+}
+
+function togglePassword(fieldId, iconSpan) {
+  const field = document.getElementById(fieldId);
+  const icon = iconSpan.querySelector("i");
+
+  if (field.type === "password") {
+    field.type = "text";
+    icon.classList.remove("fa-eye-slash");
+    icon.classList.add("fa-eye");
+    
+  } else {
+    field.type = "password";
+    icon.classList.remove("fa-eye");
+    icon.classList.add("fa-eye-slash");
+    
+  }
+}
+</script>
+
+
+
+</body>
+</html>

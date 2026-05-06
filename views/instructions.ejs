@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>How It Works - Instructions</title>
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        .guide-section {
+            padding: 50px 20px;
+            background-color: #f4f7fb;
+        }
+
+        .steps-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .step-box {
+            background: #ffffff;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background-color: #004e64;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            margin: 0 0 8px 0;
+            color: #004e64;
+        }
+
+        .step-content p, .step-content ul {
+            margin: 0;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .step-content ul {
+            margin-top: 8px;
+            padding-left: 18px;
+        }
+
+        .step-content li {
+            margin-bottom: 5px;
+        }
+
+        .guide-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .guide-title h1 {
+            color: #004e64;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">
+        <a href="/" style="text-decoration: none; color: inherit;">ScanForLife</a>
+    </div>
+    <ul class="nav-links">
+        <li><a href="/how-it-works">Instructions</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/auth/login">Login</a></li>
+        <li><a href="/auth/register" class="btn">Register</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>How It Works</h1>
+    <p>Follow these steps to analyze your urine strip and get your health report.</p>
+</section>
+
+<!-- GUIDE -->
+<section class="guide-section">
+    <div class="guide-title">
+        <h1>User Guide</h1>
+        <p>Simple step-by-step instructions to use the system</p>
+    </div>
+
+    <div class="steps-container">
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>Register / Login</h3>
+                <p>Create an account or login using your registered email and password.  
+                This allows secure storage of your reports.</p>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>Fill Profile Details</h3>
+                <p>Enter your basic health information such as age, diabetes status, blood pressure and lifestyle habits.</p>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3>Upload Urine Strip Image</h3>
+                <ul>
+                    <li>Place the strip on a flat surface</li>
+                    <li>Ensure proper lighting</li>
+                    <li>Avoid blur and shadows</li>
+                    <li>Upload JPG or PNG images only</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <h3>Automatic ML Analysis</h3>
+                <p>The system analyzes glucose, protein, ketones and blood parameters using a Machine Learning model.</p>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div class="step-content">
+                <h3>View Results</h3>
+                <ul>
+                    <li>Confidence level</li>
+                    <li>Predicted disease (if any)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">6</div>
+            <div class="step-content">
+                <h3>Download Report</h3>
+                <p>Download your medical report in PDF format including analysis results, recommendations and strip image.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- DISCLAIMER -->
+<section class="disclaimer">
+    <p>
+        ⚠ Disclaimer: This system provides preliminary screening only and does not replace professional medical diagnosis.
+        Always consult a certified doctor.
+    </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 ScanForLife | Malady Detection Using Urine Reagent Strip </p>
+</footer>
+
+</body>
+</html>

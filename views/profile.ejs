@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Profile</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { margin: 0; }
+
+    .sidebar {
+      height: 100vh;
+      width: 220px;
+      position: fixed;
+      background-color: #0bbcd6;
+      padding-top: 20px;
+      color: white;
+    }
+
+    .sidebar a {
+      display: block;
+      color: white;
+      padding: 12px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+      background-color: #004e64;
+      padding-left: 18px;
+    }
+
+    .content {
+      margin-left: 220px;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <h4 class="text-center">Welcome</h4>
+  <hr>
+
+  <a href="/user/profile"> Profile</a>
+  <a href="/user/upload"> Upload Strip</a>
+  <a href="/user/reports"> Reports</a>
+  <a href="/auth/logout"> Logout</a>
+</div>
+
+<!-- Content -->
+<div class="content">
+
+<h2 class="text-center mb-4">User Profile</h2>
+
+<form method="POST" action="/user/profile" class="card p-4 shadow">
+
+<h5>Basic Info</h5>
+<p><b>Name:</b> <%= user.name %></p>
+<p><b>Email:</b> <%= user.email %></p>
+
+<hr>
+
+<h5>Body Data</h5>
+<input class="form-control mb-2" name="age" type="number" min="0" placeholder="Age" value="<%= user.age || '' %>">
+<input class="form-control mb-2" name="weight" type="number" min="0" step="0.1" placeholder="Weight (kg)" value="<%= user.weight || '' %>">
+<input class="form-control mb-2" name="height" type="number" min="0" step="0.1" placeholder="Height (cm)" value="<%= user.height || '' %>">
+<input class="form-control mb-2" name="waterIntake" type="number" min="0" step="0.1" placeholder="Water Intake (litres/day)" value="<%= user.waterIntake || '' %>">
+
+<hr>
+<h5>Medical History</h5>
+
+<!-- Diabetes -->
+<label>Do you have Diabetes?</label>
+<select class="form-control mb-2" name="diabetes" onchange="toggleDiabetes(this.value)">
+  <option value="">Select</option>
+  <option value="Yes" <%= user.diabetes==="Yes"?"selected":"" %>>Yes</option>
+  <option value="No" <%= user.diabetes==="No"?"selected":"" %>>No</option>
+</select>
+
+<div id="diabetesExtra" style="display:none;">
+  <input class="form-control mb-2" type="number" min="0"
+         name="diabetesYears"
+         placeholder="Since how many years?"
+         value="<%= user.diabetesYears || '' %>">
+</div>
+
+<!-- BP -->
+<label>High Blood Pressure?</label>
+<select class="form-control mb-2" name="bloodPressure" onchange="toggleBP(this.value)">
+  <option value="">Select</option>
+  <option value="Yes" <%= user.bloodPressure==="Yes"?"selected":"" %>>Yes</option>
+  <option value="No" <%= user.bloodPressure==="No"?"selected":"" %>>No</option>
+</select>
+
+<div id="bpExtra" style="display:none;">
+  <input class="form-control mb-2" type="number" min="0"
+         name="bpYears"
+         placeholder="Since how many years?"
+         value="<%= user.bpYears || '' %>">
+</div>
+
+<hr>
+<h5>Lifestyle</h5>
+
+<!-- Alcohol -->
+<label>Do you consume alcohol?</label>
+<select class="form-control mb-2" name="alcohol">
+  <option value="">Select</option>
+  <option value="Yes" <%= user.alcohol==="Yes"?"selected":"" %>>Yes</option>
+  <option value="No" <%= user.alcohol==="No"?"selected":"" %>>No</option>
+</select>
+
+<!-- Smoking -->
+<label>Do you smoke?</label>
+<select class="form-control mb-2" name="smoking">
+  <option value="">Select</option>
+  <option value="Yes" <%= user.smoking==="Yes"?"selected":"" %>>Yes</option>
+  <option value="No" <%= user.smoking==="No"?"selected":"" %>>No</option>
+</select>
+
+<hr>
+<button class="btn w-100" style="background-color:#004e64; color:white;">
+  Save Profile
+</button>
+
+</form>
+</div>
+
+<script>
+function toggleDiabetes(val){
+  document.getElementById("diabetesExtra").style.display = val==="Yes"?"block":"none";
+}
+function toggleBP(val){
+  document.getElementById("bpExtra").style.display = val==="Yes"?"block":"none";
+}
+
+window.onload = function(){
+  toggleDiabetes("<%= user.diabetes || '' %>");
+  toggleBP("<%= user.bloodPressure || '' %>");
+};
+</script>
+
+</body>
+</html>
